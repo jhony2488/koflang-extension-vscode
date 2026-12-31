@@ -2,7 +2,7 @@
   "name": "kof-language-support",
   "displayName": "Kof Language",
   "description": "Syntax highlighting, snippets and language configuration for Kof (.kf)",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "koflang",
   "license": "GPL-3.0-only",
   "engines": {
