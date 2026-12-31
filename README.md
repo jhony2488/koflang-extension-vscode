@@ -18,9 +18,8 @@ Syntax highlighting, snippets, and full Language Server Protocol (LSP) integrati
 - **Go to Definition** - Navigate to function/class/variable definitions (F12)
 - **Hover Information** - Type information and documentation on hover
 - **Auto-complete** - Semantic code completion based on type inference
-- **Code Lens** - Reference counts and quick actions
-- **Breadcrumbs** - Structure navigation at the top of the editor
-- **Formatter** - Code formatting according to style guidelines
+- **Find References** - Find all references to a symbol
+- **Rename** - Rename symbols across the project
 
 ## Installation
 
@@ -143,9 +142,8 @@ kof-extension/
    - Go to Definition: Place cursor on a symbol and press F12
    - Hover: Hover over a symbol to see type information
    - Auto-complete: Type `.` to trigger completion
-   - Code Lens: Check for reference counts above functions
-   - Breadcrumbs: Verify structure navigation at top of editor
-   - Formatter: Press `Shift+Alt+F` to format document
+   - Find References: Right-click a symbol and select "Find All References"
+   - Rename: Right-click a symbol and select "Rename Symbol" (F2)
 
 ## About Kof
 
@@ -173,14 +171,16 @@ If the extension cannot find the `kof` executable automatically, you can configu
 }
 ```
 
-### LSP Trace
+### Formatting
 
-To debug LSP communication, enable trace output:
+The Kof LSP server does not include formatting capabilities. To format Kof code, use the `kof fmt` command:
 
-```json
-{
-  "kof.lsp.trace.server": "verbose"
-}
+```bash
+kof fmt <file.kf>
 ```
 
-Options: `off`, `messages`, `verbose`
+To format in place:
+
+```bash
+kof fmt <file.kf> -w
+```
