@@ -2,12 +2,12 @@
   "name": "kof-language-support",
   "displayName": "Kof Language",
   "description": "Syntax highlighting, snippets and language configuration for Kof (.kf)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "koflang",
   "license": "GPL-3.0-only",
   "engines": {
     "vscode": "^1.96.0",
-    "node": ">=18"
+    "node": ">=20"
   },
   "categories": [
     "Programming Languages"

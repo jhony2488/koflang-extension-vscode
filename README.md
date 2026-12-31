@@ -42,16 +42,16 @@ Syntax highlighting, snippets, and full Language Server Protocol (LSP) integrati
    ```bash
    vsce package
    ```
-   This will generate a `.vsix` file (e.g., `kof-language-support-0.2.0.vsix`).
+   This will generate a `.vsix` file (e.g., `kof-language-support-0.2.1.vsix`).
 
 5. Install the extension in VS Code:
    ```bash
-   code --install-extension kof-language-support-0.2.0.vsix
+   code --install-extension kof-language-support-0.2.1.vsix
    ```
 
 6. Install the extension in Cursor:
    ```bash
-   cursor --install-extension kof-language-support-0.2.0.vsix
+   cursor --install-extension kof-language-support-0.2.1vsix
    ```
 
 ### From Marketplace (Coming Soon)
