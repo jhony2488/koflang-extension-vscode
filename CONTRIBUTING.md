@@ -1,64 +1,64 @@
-# Guia de Contribuição
+# Contributing Guide
 
-Este guia descreve o fluxo esperado para contribuir com a extensão Kof Language Support para VS Code. O objetivo é manter mudanças pequenas, verificáveis e coerentes com a linguagem Kof e com a arquitetura LSP do projeto.
+This guide describes the expected workflow for contributing to the Kof Language Support extension for VS Code. The goal is to keep changes small, verifiable, and consistent with the Kof language and the project's LSP architecture.
 
-## Princípios do projeto
+## Project Principles
 
-- **Local-First e privacidade:** a extensão roda localmente e não envia código ou dados de usuário a serviços externos. O servidor LSP (`kof lsp`) é executado localmente via stdio.
-- **Mudanças pequenas:** resolver o problema pedido sem incluir refatorações ou arquivos sem relação.
-- **Código e documentação juntos:** atualizar a documentação (README.md) quando a mudança alterar comportamento, configuração ou o estado de uma feature.
-- **Comportamento verificável:** explicar como a mudança foi validada. Não declarar como funcional uma capacidade que só está descrita ou configurável.
-- **Falhas explícitas:** não ocultar erros nem retornar sucesso quando uma operação falhar.
+- **Local-First and Privacy:** The extension runs locally and does not send code or user data to external services. The LSP server (`kof lsp`) runs locally via stdio.
+- **Small Changes:** Solve the requested problem without including unrelated refactors or files.
+- **Code and Documentation Together:** Update documentation (README.md) when the change alters behavior, configuration, or the state of a feature.
+- **Verifiable Behavior:** Explain how the change was validated. Do not declare a capability as functional if it is only described or configurable.
+- **Explicit Failures:** Do not hide errors or return success when an operation fails.
 
-## Filosofia do projeto
+## Project Philosophy
 
-- A extensão é escrita em TypeScript para compatibilidade com VS Code API.
-- Use TypeScript com tipos explícitos e mantenha os padrões de código já usados no projeto.
-- Mantenha a estrutura modular: `extension.ts` (ponto de entrada), `client.ts` (LSP client), `util.ts` (utilitários).
-- Execute `npm run compile` após mudanças TypeScript. Adicione testes quando possível.
-- Prefira bibliotecas oficiais VS Code (`vscode-languageclient`) para integração LSP.
-- Não introduza dependências externas desnecessárias. Verifique a licença e compatibilidade antes de adicionar.
+- The extension is written in TypeScript for compatibility with the VS Code API.
+- Use TypeScript with explicit types and maintain the code patterns already used in the project.
+- Keep the modular structure: `extension.ts` (entry point), `client.ts` (LSP client), `util.ts` (utilities).
+- Run `npm run compile` after TypeScript changes. Add tests when possible.
+- Prefer official VS Code libraries (`vscode-languageclient`) for LSP integration.
+- Do not introduce unnecessary external dependencies. Check license and compatibility before adding.
 
 ## Branches
 
-Crie uma branch a partir da branch-base definida para a tarefa. Use um prefixo e um nome curto em kebab-case:
+Create a branch from the base branch defined for the task. Use a prefix and a short name in kebab-case:
 
 ```text
-feat/<resumo>
-fix/<resumo>
-docs/<resumo>
-refactor/<resumo>
-test/<resumo>
-chore/<resumo>
+feat/<summary>
+fix/<summary>
+docs/<summary>
+refactor/<summary>
+test/<summary>
+chore/<summary>
 ```
 
-Exemplos:
+Examples:
 
 - `feat/add-formatter-provider`
 - `fix/lsp-server-path-detection`
 - `docs/update-installation-guide`
 
-Evite nomes genéricos como `update`, `changes` ou `branch1`.
+Avoid generic names like `update`, `changes`, or `branch1`.
 
 ## Commits
 
-Use mensagens no formato Conventional Commits:
+Use messages in Conventional Commits format:
 
 ```text
-<tipo>: <resumo curto no imperativo>
+<type>: <short summary in imperative>
 ```
 
-Tipos comuns:
+Common types:
 
-- `feat`: adiciona capacidade;
-- `fix`: corrige comportamento;
-- `docs`: altera documentação;
-- `refactor`: reorganiza código sem mudar comportamento;
-- `test`: adiciona ou corrige testes;
-- `build`: altera compilação ou dependências;
-- `chore`: manutenção sem mudança funcional.
+- `feat`: adds capability;
+- `fix`: corrects behavior;
+- `docs`: changes documentation;
+- `refactor`: reorganizes code without changing behavior;
+- `test`: adds or fixes tests;
+- `build`: changes compilation or dependencies;
+- `chore`: maintenance without functional change.
 
-Exemplos:
+Examples:
 
 ```text
 feat: add document formatting provider
@@ -67,75 +67,75 @@ docs: update LSP configuration instructions
 test: add LSP client initialization tests
 ```
 
-Cada commit deve representar uma unidade coerente. Não inclua arquivos gerados (`out/`, `*.js.map`), `node_modules/`, ou arquivos temporários. Nunca grave segredos no histórico Git.
+Each commit should represent a coherent unit. Do not include generated files (`out/`, `*.js.map`), `node_modules/`, or temporary files. Never commit secrets to the Git history.
 
 ## Pull Requests
 
-O PR deve permitir que alguém entenda o motivo da mudança, o que foi alterado e como revisar o resultado. Inclua:
+The PR should allow someone to understand the reason for the change, what was altered, and how to review the result. Include:
 
-1. **Contexto e objetivo:** problema ou necessidade atendida.
-2. **O que mudou:** componentes e arquivos relevantes, com comportamento antes/depois quando aplicável.
-3. **Como validar:** comandos executados e resultado; liste testes não executados e o motivo.
-4. **Documentação:** documentos atualizados ou justificativa para não serem necessários.
-5. **Configuração e compatibilidade:** novas chaves, mudanças de defaults, migrações ou requisitos de ambiente.
-6. **Limitações e riscos:** o que ainda não está coberto, especialmente compatibilidade com versões do Kof LSP server.
-7. **Evidências visuais:** screenshots ou gravação quando houver mudança de interface.
+1. **Context and Objective:** Problem or need addressed.
+2. **What Changed:** Relevant components and files, with before/after behavior when applicable.
+3. **How to Validate:** Commands executed and results; list unexecuted tests and the reason.
+4. **Documentation:** Updated documents or justification for why they are not needed.
+5. **Configuration and Compatibility:** New keys, default changes, migrations, or environment requirements.
+6. **Limitations and Risks:** What is not yet covered, especially compatibility with Kof LSP server versions.
+7. **Visual Evidence:** Screenshots or recordings when there is an interface change.
 
-Modelo sugerido:
+Suggested template:
 
 ```markdown
-## Objetivo
-<!-- Qual problema este PR resolve? -->
+## Objective
+<!-- What problem does this PR solve? -->
 
-## Mudanças
-- 
+## Changes
+-
 
-## Validação
-- [ ] `npm run compile` — resultado:
-- [ ] `vsce package` — resultado:
-- [ ] Teste manual em VS Code — resultado:
+## Validation
+- [ ] `npm run compile` — result:
+- [ ] `vsce package` — result:
+- [ ] Manual test in VS Code — result:
 
-## Documentação e configuração
-- 
+## Documentation and configuration
+-
 
-## Limitações / riscos
-- 
+## Limitations / risks
+-
 ```
 
-Não marque como concluída uma feature somente porque suas opções foram adicionadas ao `package.json`. Atualize o README.md apenas quando houver código e evidência compatíveis com o novo estado.
+Do not mark a feature as complete just because its options were added to `package.json`. Update README.md only when there is code and evidence compatible with the new state.
 
-## Antes de solicitar revisão
+## Before Requesting Review
 
-- Verifique `git diff` e confirme que não incluiu alterações alheias à tarefa.
-- Execute `npm run compile` e verifique que não há erros TypeScript.
-- Confirme que não há segredos, arquivos temporários ou `node_modules/` no diff.
-- Garanta que nomes, exemplos e comportamento descritos no PR correspondem ao código.
-- Teste a extensão em VS Code/Cursor para verificar que as mudanças funcionam conforme esperado.
+- Check `git diff` and confirm that you did not include changes unrelated to the task.
+- Run `npm run compile` and verify there are no TypeScript errors.
+- Confirm there are no secrets, temporary files, or `node_modules/` in the diff.
+- Ensure that names, examples, and behavior described in the PR correspond to the code.
+- Test the extension in VS Code/Cursor to verify that changes work as expected.
 
-## Testando mudanças
+## Testing Changes
 
-### Compilação
+### Compilation
 
 ```bash
 npm run compile
 ```
 
-### Empacotamento
+### Packaging
 
 ```bash
 vsce package
 ```
 
-### Instalação local para teste
+### Local Installation for Testing
 
 ```bash
 code --install-extension kof-language-support-0.x.0.vsix
 ```
 
-### Depuração
+### Debugging
 
-Use o VS Code debugger com a configuração "Run Extension" em `.vscode/launch.json` (crie se necessário) para depurar a extensão em desenvolvimento.
+Use the VS Code debugger with the "Run Extension" configuration in `.vscode/launch.json` (create if necessary) to debug the extension in development.
 
-## Licença
+## License
 
-Ao contribuir, você concorda que suas contribuições serão licenciadas sob a mesma licença do projeto (GPL-3.0-only).
+By contributing, you agree that your contributions will be licensed under the same license as the project (GPL-3.0-only).

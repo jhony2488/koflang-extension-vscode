@@ -16,6 +16,9 @@ Syntax highlighting, snippets, and full Language Server Protocol (LSP) integrati
   - Bracket matching
 
 ### LSP Features (requires Kof LSP server)
+
+> **Note:** These features require the Kof LSP server to be installed and available in your system PATH or configured via the `kof.lsp.path` setting. The extension provides the LSP client that connects to the external `kof lsp` server.
+
 - **Diagnostics** - Real-time error checking and warnings
 - **Go to Definition** - Navigate to function/class/variable definitions (F12)
 - **Hover Information** - Type information and documentation on hover
@@ -182,6 +185,8 @@ The extension provides comprehensive syntax highlighting for Kof using standard 
 - **Operators**: Arithmetic, comparison, logical, bitwise, and assignment operators
 
 ### Supported Types
+
+> **Note:** The grammar uses a generic pattern that matches any capitalized identifier as a type. This means it will highlight the types listed below as well as any custom types or class names you define.
 
 The grammar recognizes and highlights these common types:
 - Primitive types: `bool`, `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `string`
