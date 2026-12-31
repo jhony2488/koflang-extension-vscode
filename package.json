@@ -3,8 +3,9 @@
   "displayName": "Kof Language",
   "description": "Syntax highlighting, snippets and language configuration for Kof (.kf)",
   "version": "0.2.2",
-  "publisher": "koflang",
+  "publisher": "jhony2488",
   "license": "GPL-3.0-only",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.96.0",
     "node": ">=20"
@@ -26,8 +27,13 @@
         ],
         "extensions": [
           ".kf",
-          ".kof"
+          ".kof",
+          ".ks"
         ],
+        "icon": {
+          "light": "./icons/kof-light.svg",
+          "dark": "./icons/kof-dark.svg"
+        },
         "configuration": "./language-configuration.json"
       }
     ],
@@ -42,13 +48,6 @@
       {
         "language": "kof",
         "path": "./snippets/kof.json"
-      }
-    ],
-    "themes": [
-      {
-        "label": "Kof Color Theme",
-        "uiTheme": "vs-dark",
-        "path": "./themes/kof-color-theme.json"
       }
     ],
     "configuration": {
