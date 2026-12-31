@@ -1,0 +1,47 @@
+{
+  "name": "kof-language-support",
+  "displayName": "Kof Language",
+  "description": "Syntax highlighting, snippets and language configuration for Kof (.kf)",
+  "version": "0.1.0",
+  "publisher": "koflang",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhony2488/kof-extension-vscode"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "kof",
+        "aliases": [
+          "Kof",
+          "kof"
+        ],
+        "extensions": [
+          ".kf",
+          ".kof"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kof",
+        "scopeName": "source.kof",
+        "path": "./syntaxes/kof.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "kof",
+        "path": "./snippets/kof.json"
+      }
+    ]
+  }
+}

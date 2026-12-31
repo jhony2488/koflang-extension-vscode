@@ -1,0 +1,68 @@
+// Test file for Kof syntax highlighting
+package test
+
+import kof.io
+
+// Class declaration
+class DatabaseConfig {
+    private String host
+    private Int port
+    private String database
+
+    constructor(String host, Int port, String database) {
+        this.host = host
+        this.port = port
+        this.database = database
+    }
+
+    public String getConnectionString() {
+        return host + ":" + port + "/" + database
+    }
+}
+
+// Record declaration
+record User(String name, Int age)
+
+// Main function
+main() {
+    var config = DatabaseConfig("localhost", 5432, "mydb")
+    println(config.getConnectionString())
+
+    var user = User("John", 30)
+    println(user.name)
+
+    // For loop
+    for (var i = 0; i < 10; i = i + 1) {
+        println(i)
+    }
+
+    // For-in loop
+    var numbers = listOf(1, 2, 3, 4, 5)
+    for (var num in numbers) {
+        println(num)
+    }
+
+    // If-else
+    if (user.age >= 18) {
+        println("Adult")
+    } else {
+        println("Minor")
+    }
+
+    // Try-catch
+    try {
+        var path = Path("data.txt")
+        path.writeText("Hello Kof!")
+    } catch (Exception e) {
+        println("Error: " + e)
+    }
+
+    // Lambda
+    var numbers2 = listOf(1, 2, 3)
+    numbers2.map((n) -> n * 2)
+
+    // Spawn task
+    spawn task() {
+        println("Async task")
+    }
+}

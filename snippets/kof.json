@@ -1,0 +1,199 @@
+{
+  "Main function": {
+    "prefix": "main",
+    "body": [
+      "main() {",
+      "\t${0:// code here}",
+      "}"
+    ],
+    "description": "Main function template"
+  },
+  "Class declaration": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ClassName} {",
+      "\t${0:// class body}",
+      "}"
+    ],
+    "description": "Class declaration template"
+  },
+  "Function declaration": {
+    "prefix": "fun",
+    "body": [
+      "${1:ReturnType} ${2:functionName}(${3:args}) {",
+      "\t${0:// function body}",
+      "}"
+    ],
+    "description": "Function declaration template"
+  },
+  "If statement": {
+    "prefix": "if",
+    "body": [
+      "if (${1:condition}) {",
+      "\t${0:// code}",
+      "}"
+    ],
+    "description": "If statement template"
+  },
+  "If-else statement": {
+    "prefix": "ife",
+    "body": [
+      "if (${1:condition}) {",
+      "\t${2:// code}",
+      "} else {",
+      "\t${0:// else code}",
+      "}"
+    ],
+    "description": "If-else statement template"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": [
+      "for (${1:init}; ${2:condition}; ${3:update}) {",
+      "\t${0:// code}",
+      "}"
+    ],
+    "description": "For loop template"
+  },
+  "For-in loop": {
+    "prefix": "forin",
+    "body": [
+      "for (var ${1:item} in ${2:collection}) {",
+      "\t${0:// code}",
+      "}"
+    ],
+    "description": "For-in loop template"
+  },
+  "While loop": {
+    "prefix": "while",
+    "body": [
+      "while (${1:condition}) {",
+      "\t${0:// code}",
+      "}"
+    ],
+    "description": "While loop template"
+  },
+  "Try-catch": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t${1:// code}",
+      "} catch (${2:Exception} e) {",
+      "\t${0:// handle exception}",
+      "}"
+    ],
+    "description": "Try-catch template"
+  },
+  "Try-catch-finally": {
+    "prefix": "tryf",
+    "body": [
+      "try {",
+      "\t${1:// code}",
+      "} catch (${2:Exception} e) {",
+      "\t${3:// handle exception}",
+      "} finally {",
+      "\t${0:// cleanup}",
+      "}"
+    ],
+    "description": "Try-catch-finally template"
+  },
+  "Record declaration": {
+    "prefix": "record",
+    "body": [
+      "record ${1:RecordName}(${2:fields})"
+    ],
+    "description": "Record declaration template"
+  },
+  "Interface declaration": {
+    "prefix": "interface",
+    "body": [
+      "interface ${1:InterfaceName} {",
+      "\t${0:// interface methods}",
+      "}"
+    ],
+    "description": "Interface declaration template"
+  },
+  "Import statement": {
+    "prefix": "import",
+    "body": [
+      "import ${1:package.name}"
+    ],
+    "description": "Import statement template"
+  },
+  "Package declaration": {
+    "prefix": "package",
+    "body": [
+      "package ${1:package.name}"
+    ],
+    "description": "Package declaration template"
+  },
+  "Public static field": {
+    "prefix": "psf",
+    "body": [
+      "public static ${1:Type} ${2:name} = ${0:value}"
+    ],
+    "description": "Public static field template"
+  },
+  "Private field": {
+    "prefix": "prf",
+    "body": [
+      "private ${1:Type} ${2:name}"
+    ],
+    "description": "Private field template"
+  },
+  "Constructor": {
+    "prefix": "ctor",
+    "body": [
+      "constructor(${1:args}) {",
+      "\t${0:// constructor body}",
+      "}"
+    ],
+    "description": "Constructor template"
+  },
+  "Lambda expression": {
+    "prefix": "lambda",
+    "body": [
+      "(${1:args}) -> {",
+      "\t${0:// lambda body}",
+      "}"
+    ],
+    "description": "Lambda expression template"
+  },
+  "Spawn task": {
+    "prefix": "spawn",
+    "body": [
+      "spawn task() {",
+      "\t${0:// async code}",
+      "}"
+    ],
+    "description": "Spawn task template"
+  },
+  "Return statement": {
+    "prefix": "ret",
+    "body": [
+      "return ${0:value}"
+    ],
+    "description": "Return statement template"
+  },
+  "Print statement": {
+    "prefix": "print",
+    "body": [
+      "println(${0:\"text\"})"
+    ],
+    "description": "Print statement template"
+  },
+  "Var declaration": {
+    "prefix": "var",
+    "body": [
+      "var ${1:name} = ${0:value}"
+    ],
+    "description": "Variable declaration template"
+  },
+  "Val declaration": {
+    "prefix": "val",
+    "body": [
+      "val ${1:name} = ${0:value}"
+    ],
+    "description": "Immutable value declaration template"
+  }
+}
