@@ -1,9 +1,10 @@
 # Kof Language Support for VS Code
 
-Syntax highlighting, snippets and language configuration for Kof (.kf) in Visual Studio Code and Cursor.
+Syntax highlighting, snippets, and full Language Server Protocol (LSP) integration for Kof (.kf) in Visual Studio Code and Cursor.
 
 ## Features
 
+### Syntax & Editing
 - **Syntax highlighting** for Kof language files (.kf, .kof)
 - **Code snippets** for common Kof patterns
 - **Language configuration** including:
@@ -12,30 +13,46 @@ Syntax highlighting, snippets and language configuration for Kof (.kf) in Visual
   - Auto-closing brackets and quotes
   - Bracket matching
 
+### LSP Features (requires Kof LSP server)
+- **Diagnostics** - Real-time error checking and warnings
+- **Go to Definition** - Navigate to function/class/variable definitions (F12)
+- **Hover Information** - Type information and documentation on hover
+- **Auto-complete** - Semantic code completion based on type inference
+- **Code Lens** - Reference counts and quick actions
+- **Breadcrumbs** - Structure navigation at the top of the editor
+- **Formatter** - Code formatting according to style guidelines
+
 ## Installation
 
 ### From VSIX file
 
-1. Install the [vsce](https://github.com/microsoft/vscode-vsce) packaging tool:
+1. Install [Node.js](https://nodejs.org/) (version 18 or higher)
+
+2. Install the [vsce](https://github.com/microsoft/vscode-vsce) packaging tool:
    ```bash
    npm install -g @vscode/vsce
    ```
 
-2. Navigate to the extension directory and package it:
+3. Install dependencies and build the extension:
    ```bash
-   cd vscode-kof
+   npm install
+   npm run compile
+   ```
+
+4. Package the extension:
+   ```bash
    vsce package
    ```
-   This will generate a `.vsix` file (e.g., `kof-language-support-0.1.0.vsix`).
+   This will generate a `.vsix` file (e.g., `kof-language-support-0.2.0.vsix`).
 
-3. Install the extension in VS Code:
+5. Install the extension in VS Code:
    ```bash
-   code --install-extension kof-language-support-0.1.0.vsix
+   code --install-extension kof-language-support-0.2.0.vsix
    ```
 
-4. Install the extension in Cursor:
+6. Install the extension in Cursor:
    ```bash
-   cursor --install-extension kof-language-support-0.1.0.vsix
+   cursor --install-extension kof-language-support-0.2.0.vsix
    ```
 
 ### From Marketplace (Coming Soon)
@@ -74,19 +91,61 @@ Once installed, open any `.kf` or `.kof` file to see syntax highlighting and use
 
 ## Development
 
+### Prerequisites
+
+- Node.js 18 or higher
+- npm
+
 ### Building the Extension
 
 ```bash
-cd vscode-kof
+# Install dependencies
+npm install
+
+# Compile TypeScript
+npm run compile
+
+# Package the extension
 vsce package
 ```
 
-### Testing Syntax Highlighting
+### Development Workflow
 
-1. Open a `.kf` file in VS Code
-2. Press `Ctrl+Shift+P` (or `Cmd+Shift+P` on macOS)
-3. Select "Developer: Inspect Editor Tokens and Scopes"
-4. Verify that tokens are correctly scoped (e.g., `source.kof`, `keyword.control.kof`, `storage.type.kof`)
+```bash
+# Watch for changes and auto-compile
+npm run watch
+
+# Lint the code
+npm run lint
+```
+
+### Project Structure
+
+```
+kof-extension/
+├── src/
+│   ├── extension.ts    # Extension entry point
+│   ├── client.ts       # LSP client configuration
+│   └── util.ts         # Utility functions
+├── syntaxes/           # TextMate grammar
+├── snippets/           # Code snippets
+├── out/                # Compiled JavaScript (generated)
+└── package.json        # Extension manifest
+```
+
+### Testing LSP Features
+
+1. Install the extension
+2. Open a `.kf` file in VS Code
+3. Verify the Kof Language Server starts (check Output channel)
+4. Test LSP features:
+   - Diagnostics: Introduce a syntax error and check for red squiggles
+   - Go to Definition: Place cursor on a symbol and press F12
+   - Hover: Hover over a symbol to see type information
+   - Auto-complete: Type `.` to trigger completion
+   - Code Lens: Check for reference counts above functions
+   - Breadcrumbs: Verify structure navigation at top of editor
+   - Formatter: Press `Shift+Alt+F` to format document
 
 ## About Kof
 
@@ -100,15 +159,28 @@ This extension is licensed under GPL-3.0-only, matching the Kof language license
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues or pull requests.
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to contribute to this project.
 
-## Future Enhancements
+## Configuration
 
-This extension currently provides syntax highlighting via TextMate grammar. Future plans include:
+### Kof LSP Server Path
 
-- Integration with the Kof Language Server Protocol (LSP) for:
-  - Real-time error checking
-  - Go to definition
-  - Code completion
-  - Hover information
-  - Semantic highlighting
+If the extension cannot find the `kof` executable automatically, you can configure the path in VS Code settings:
+
+```json
+{
+  "kof.lsp.path": "/path/to/kof"
+}
+```
+
+### LSP Trace
+
+To debug LSP communication, enable trace output:
+
+```json
+{
+  "kof.lsp.trace.server": "verbose"
+}
+```
+
+Options: `off`, `messages`, `verbose`
