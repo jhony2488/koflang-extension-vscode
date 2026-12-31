@@ -67,6 +67,50 @@ The extension will be published to the Visual Studio Marketplace and Open VSX Re
 
 Once installed, open any `.kf` or `.kof` file to see syntax highlighting and use the available snippets. The syntax highlighting works automatically with your current theme (Dracula, One Dark Pro, etc.).
 
+## Enabling All Features
+
+### Basic Features (Automatic)
+The following features work immediately after installing the extension:
+- **Syntax highlighting** - Automatic for all `.kf` and `.kof` files
+- **Code snippets** - Type snippet prefixes to expand them
+- **Language configuration** - Auto-closing brackets, comments, etc.
+
+### LSP Features (Requires Kof LSP Server)
+To enable advanced LSP features (diagnostics, go to definition, hover, auto-complete, find references, rename), you need to install the Kof LSP server:
+
+1. **Install Kof** - Download and install Kof from [https://github.com/KofLang/Kof4j](https://github.com/KofLang/Kof4j)
+
+2. **Verify Installation** - Make sure the `kof` executable is in your system PATH:
+   ```bash
+   kof --version
+   ```
+
+3. **Configure Path (if needed)** - If Kof is not in your PATH, configure the path in VS Code settings:
+   - Open VS Code Settings (Ctrl+,)
+   - Search for "kof.lsp.path"
+   - Enter the full path to your `kof` executable
+   - Example (Windows): `C:\kof\bin\kof.exe`
+   - Example (macOS/Linux): `/usr/local/bin/kof`
+
+4. **Verify LSP is Working**:
+   - Open a `.kf` file in VS Code
+   - Open the Output panel (View → Output)
+   - Select "Kof Language Server" from the dropdown
+   - You should see a message like "Kof Language Server started successfully"
+   - If you see an error, check that the `kof` executable path is correct
+
+### Troubleshooting
+
+**LSP server not starting:**
+- Ensure Kof is installed and the `kof` command works in your terminal
+- Check the VS Code Output panel for error messages
+- Verify the `kof.lsp.path` setting if Kof is not in your PATH
+
+**Syntax highlighting not working:**
+- Reload the VS Code window (Developer: Reload Window)
+- Ensure the file extension is `.kf` or `.kof`
+- Check that the extension is enabled in the Extensions panel
+
 ### Available Snippets
 
 - `main` - Main function template

@@ -67,6 +67,50 @@ A extensão será publicada no Visual Studio Marketplace e Open VSX Registry ass
 
 Uma vez instalada, abra qualquer arquivo `.kf` ou `.kof` para ver o syntax highlighting e usar os snippets disponíveis. O syntax highlighting funciona automaticamente com o seu tema atual (Dracula, One Dark Pro, etc.).
 
+## Habilitando Todos os Recursos
+
+### Recursos Básicos (Automático)
+Os seguintes recursos funcionam imediatamente após instalar a extensão:
+- **Syntax highlighting** - Automático para todos os arquivos `.kf` e `.kof`
+- **Code snippets** - Digite os prefixos dos snippets para expandi-los
+- **Configuração de linguagem** - Fechamento automático de colchetes, comentários, etc.
+
+### Recursos LSP (Requer Servidor LSP Kof)
+Para habilitar recursos avançados de LSP (diagnostics, go to definition, hover, auto-complete, find references, rename), você precisa instalar o servidor LSP Kof:
+
+1. **Instale o Kof** - Baixe e instale o Kof em [https://github.com/KofLang/Kof4j](https://github.com/KofLang/Kof4j)
+
+2. **Verifique a Instalação** - Certifique-se de que o executável `kof` está no PATH do seu sistema:
+   ```bash
+   kof --version
+   ```
+
+3. **Configure o Caminho (se necessário)** - Se o Kof não estiver no seu PATH, configure o caminho nas configurações do VS Code:
+   - Abra as Configurações do VS Code (Ctrl+,)
+   - Pesquise por "kof.lsp.path"
+   - Digite o caminho completo para o executável `kof`
+   - Exemplo (Windows): `C:\kof\bin\kof.exe`
+   - Exemplo (macOS/Linux): `/usr/local/bin/kof`
+
+4. **Verifique se o LSP está Funcionando**:
+   - Abra um arquivo `.kf` no VS Code
+   - Abra o painel Output (View → Output)
+   - Selecione "Kof Language Server" no dropdown
+   - Você deve ver uma mensagem como "Kof Language Server started successfully"
+   - Se você ver um erro, verifique se o caminho do executável `kof` está correto
+
+### Solução de Problemas
+
+**Servidor LSP não está iniciando:**
+- Certifique-se de que o Kof está instalado e o comando `kof` funciona no seu terminal
+- Verifique o painel Output do VS Code para mensagens de erro
+- Verifique a configuração `kof.lsp.path` se o Kof não estiver no PATH
+
+**Syntax highlighting não está funcionando:**
+- Recarregue a janela do VS Code (Developer: Reload Window)
+- Certifique-se de que a extensão do arquivo é `.kf` ou `.kof`
+- Verifique se a extensão está habilitada no painel Extensions
+
 ### Snippets Disponíveis
 
 - `main` - Template de função principal

@@ -1,7 +1,7 @@
 {
   "name": "kof-language-support",
   "displayName": "Kof Language",
-  "description": "Syntax highlighting, snippets and language configuration for Kof (.kf)",
+  "description": "Syntax highlighting, snippets, and full Language Server Protocol (LSP) integration for Kof (.kf)",
   "version": "0.2.2",
   "publisher": "jhony2488",
   "license": "GPL-3.0-only",
@@ -70,7 +70,9 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src --ext ts"
+    "lint": "eslint src --ext ts",
+    "test": "jest",
+    "test:watch": "jest --watch"
   },
   "keywords": [],
   "author": "",
@@ -79,9 +81,12 @@
   },
   "homepage": "https://github.com/jhony2488/kof-extension-vscode#readme",
   "devDependencies": {
+    "@types/jest": "^29.5.14",
     "@types/node": "^26.6.12",
     "@types/vscode": "^1.96.0",
     "@vscode/vsce": "^4.1.1",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
     "typescript": "^7.1.2"
   },
   "dependencies": {
