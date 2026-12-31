@@ -2,18 +2,19 @@
   "name": "kof-language-support",
   "displayName": "Kof Language",
   "description": "Syntax highlighting, snippets and language configuration for Kof (.kf)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "koflang",
   "license": "GPL-3.0-only",
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.96.0",
+    "node": ">=18"
   },
   "categories": [
     "Programming Languages"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/jhony2488/kof-extension-vscode"
+    "url": "git+https://github.com/jhony2488/kof-extension-vscode.git"
   },
   "contributes": {
     "languages": [
@@ -42,6 +43,43 @@
         "language": "kof",
         "path": "./snippets/kof.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Kof",
+      "properties": {
+        "kof.lsp.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the kof executable. Leave empty to use the kof from PATH."
+        }
+      }
+    }
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:kof"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/jhony2488/kof-extension-vscode/issues"
+  },
+  "homepage": "https://github.com/jhony2488/kof-extension-vscode#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0",
+    "vscode-languageserver-types": "^3.18.6"
   }
 }
