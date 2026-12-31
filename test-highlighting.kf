@@ -1,0 +1,88 @@
+// Test file for syntax highlighting
+// This tests all the new color mappings
+
+// Constants (val) - should be purple
+val PI = 3.14159
+val MAX_SIZE = 100
+
+// Variables - should be light blue
+var count = 0
+var name = "Kof"
+
+// Types - should be teal
+val path: Path = Path.of("/tmp")
+val list: List<String> = listOf("a", "b", "c")
+val optional: Optional<Int> = Optional.of(42)
+
+// Control flow - should be purple bold
+if (count > 0) {
+    println("Count is positive")
+} else {
+    println("Count is zero or negative")
+}
+
+// While loop - should be purple bold
+while (count < 10) {
+    count = count + 1
+    print("Count: ")
+    println(count)
+}
+
+// Try-catch with exceptions - should be orange
+try {
+    val file = File("test.txt")
+    val content = file.readText()
+} catch (e: IOException) {
+    println("Error reading file: ${e.message}")
+} catch (e: Exception) {
+    println("General error: ${e.message}")
+}
+
+// Function declaration - function name should be blue
+fun calculateSum(a: Int, b: Int): Int {
+    return a + b
+}
+
+// Class declaration - class name should be blue
+class Person {
+    var name: String = ""
+    var age: Int = 0
+
+    fun greet() {
+        println("Hello, my name is ${name}")
+    }
+}
+
+// Instantiated object - should be teal
+val person = Person()
+person.name = "John"
+person.age = 30
+person.greet()
+
+// Built-in types - should be teal
+val map: Map<String, Int> = HashMap()
+val set: Set<Int> = HashSet()
+
+// Boolean constants - should be purple
+val isValid = true
+val isNull = false
+
+// Numbers - should be green
+val decimal = 123.45
+val integer = 42
+val hex = 0xFF
+val binary = 0b1010
+
+// Strings - should be orange
+val message = "Hello, World!"
+val singleQuote = 'Kof'
+
+// Print functions - should be yellow
+print("Loading...")
+println("Done!")
+printErr("Warning")
+printlnErr("Error occurred")
+
+// Exception types - should be orange
+throw IllegalArgumentException("Invalid argument")
+throw NullPointerException("Value is null")

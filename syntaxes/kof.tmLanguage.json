@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "Kof",
   "scopeName": "source.kof",
   "fileTypes": [
@@ -33,6 +32,15 @@
     },
     {
       "include": "#builtins"
+    },
+    {
+      "include": "#exceptions"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#instantiation"
     }
   ],
   "repository": {
@@ -107,7 +115,7 @@
       "patterns": [
         {
           "name": "storage.type.kof",
-          "match": "\\b(bool|byte|short|int|long|float|double|char|string|String|Int|Long|Float|Double|Bool|Byte|Short|Char|List|ArrayList)\\b"
+          "match": "\\b(bool|byte|short|int|long|float|double|char|string|String|Int|Long|Float|Double|Bool|Byte|Short|Char|List|ArrayList|Path|File|Directory|FileInputStream|FileOutputStream|BufferedReader|BufferedWriter|PrintWriter|Scanner|Optional|Map|HashMap|Set|HashSet|Pair|Triple|Result|Either|Unit|Nothing|Any|AnyRef|AnyVal)\\b"
         }
       ]
     },
@@ -182,6 +190,38 @@
         {
           "name": "support.function.builtin.kof",
           "match": "\\b(listOf|json)\\b"
+        },
+        {
+          "name": "support.function.print.kof",
+          "match": "\\b(print|println|printErr|printlnErr|readLine|readInt|readDouble|readBool)\\b"
+        }
+      ]
+    },
+    "exceptions": {
+      "patterns": [
+        {
+          "name": "support.type.exception.kof",
+          "match": "\\b(Exception|RuntimeException|IOException|FileNotFoundException|NullPointerException|IndexOutOfBoundsException|IllegalArgumentException|ArithmeticException|ClassCastException|NumberFormatException|ParseException|SQLException|TimeoutException|InterruptedException|ConcurrentModificationException|NoSuchElementException|IllegalStateException|UnsupportedOperationException)\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.kof",
+          "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "instantiation": {
+      "patterns": [
+        {
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.kof"
+            }
+          }
         }
       ]
     }

@@ -44,6 +44,13 @@
         "path": "./snippets/kof.json"
       }
     ],
+    "themes": [
+      {
+        "label": "Kof Color Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/kof-color-theme.json"
+      }
+    ],
     "configuration": {
       "title": "Kof",
       "properties": {
