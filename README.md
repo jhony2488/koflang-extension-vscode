@@ -5,18 +5,9 @@ Syntax highlighting, snippets, and full Language Server Protocol (LSP) integrati
 ## Features
 
 ### Syntax & Editing
-- **Syntax highlighting** for Kof language files (.kf, .kof) with:
-  - Functions and classes in blue
-  - Types (Path, List, Map, etc.) in teal
-  - Constants (val, const) in purple
-  - Control flow keywords (if, while, catch) in bold purple
-  - Print functions (print, println) in yellow
-  - Exception types in orange
-  - Variables in light blue
-  - Numbers in green
-  - Strings in orange
-  - Comments in green italic
-- **Custom color theme** - "Kof Color Theme" for enhanced syntax highlighting
+- **Syntax highlighting** for Kof language files (.kf, .kof) using standard TextMate scopes
+  - Works with any VS Code theme (Dracula, One Dark Pro, Monokai, etc.)
+  - Highlights functions, classes, types, keywords, constants, and more
 - **Code snippets** for common Kof patterns
 - **Language configuration** including:
   - Line comments (`//`)
@@ -71,27 +62,7 @@ The extension will be published to the Visual Studio Marketplace and Open VSX Re
 
 ## Usage
 
-Once installed, open any `.kf` or `.kof` file to see syntax highlighting and use the available snippets.
-
-### Enabling the Color Theme
-
-To get the best syntax highlighting experience with custom colors:
-
-1. Open VS Code settings (`Ctrl+Shift+P` or `Cmd+Shift+P`)
-2. Type "Color Theme" and select "Preferences: Color Theme"
-3. Choose "Kof Color Theme" from the list
-
-This theme provides:
-- Blue for functions and classes
-- Teal for types (Path, List, Map, Optional, etc.)
-- Purple for constants (val, const)
-- Bold purple for control flow (if, while, catch, try)
-- Yellow for print functions (print, println, readLine, etc.)
-- Orange for exception types
-- Light blue for variables
-- Green for numbers
-- Orange for strings
-- Green italic for comments
+Once installed, open any `.kf` or `.kof` file to see syntax highlighting and use the available snippets. The syntax highlighting works automatically with your current theme (Dracula, One Dark Pro, etc.).
 
 ### Available Snippets
 
@@ -159,7 +130,6 @@ kof-extension/
 │   └── util.ts         # Utility functions
 ├── syntaxes/           # TextMate grammar for syntax highlighting
 ├── snippets/           # Code snippets
-├── themes/             # Custom color theme for Kof
 ├── out/                # Compiled JavaScript (generated)
 └── package.json        # Extension manifest
 ```
@@ -193,22 +163,22 @@ Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for gui
 
 ## Syntax Highlighting
 
-The extension provides comprehensive syntax highlighting for Kof with the following elements:
+The extension provides comprehensive syntax highlighting for Kof using standard TextMate scopes. This means the highlighting works automatically with any VS Code theme (Dracula, One Dark Pro, Monokai, etc.).
 
 ### Highlighted Elements
 
-- **Functions & Methods**: Function names in blue
-- **Classes**: Class names in blue
-- **Types**: Built-in types in teal (Path, File, List, Map, Set, Optional, HashMap, HashSet, Pair, Triple, Result, Either, etc.)
-- **Constants**: `val` and `const` keywords in purple
-- **Control Flow**: `if`, `else`, `while`, `for`, `do`, `switch`, `case`, `break`, `continue`, `return`, `throw`, `try`, `catch`, `finally` in bold purple
-- **Print Functions**: `print`, `println`, `printErr`, `printlnErr`, `readLine`, `readInt`, `readDouble`, `readBool` in yellow
-- **Built-in Functions**: `listOf`, `json` in light blue
-- **Exceptions**: Exception types in orange (Exception, IOException, NullPointerException, IllegalArgumentException, etc.)
-- **Variables**: Variable names in light blue
-- **Numbers**: Numeric literals in green
-- **Strings**: String literals in orange
-- **Comments**: Comments in green italic
+- **Functions & Methods**: Function names
+- **Classes**: Class names
+- **Types**: Built-in types (Path, File, List, Map, Set, Optional, HashMap, HashSet, Pair, Triple, Result, Either, etc.)
+- **Constants**: `val` and `const` keywords
+- **Control Flow**: `if`, `else`, `while`, `for`, `do`, `switch`, `case`, `break`, `continue`, `return`, `throw`, `try`, `catch`, `finally`
+- **Print Functions**: `print`, `println`, `printErr`, `printlnErr`, `readLine`, `readInt`, `readDouble`, `readBool`
+- **Built-in Functions**: `listOf`, `json`
+- **Exceptions**: Exception types (Exception, IOException, NullPointerException, IllegalArgumentException, etc.)
+- **Variables**: Variable names
+- **Numbers**: Numeric literals
+- **Strings**: String literals
+- **Comments**: Comments
 - **Operators**: Arithmetic, comparison, logical, bitwise, and assignment operators
 
 ### Supported Types
@@ -222,7 +192,7 @@ The grammar recognizes and highlights these common types:
 
 ### Supported Exceptions
 
-Exception types are highlighted in orange:
+Exception types are highlighted:
 - `Exception`, `RuntimeException`
 - `IOException`, `FileNotFoundException`
 - `NullPointerException`, `IndexOutOfBoundsException`
