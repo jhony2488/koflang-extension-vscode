@@ -19,7 +19,7 @@ describe('Kof LSP Integration Tests', () => {
 
     it('should execute kof --version command', async () => {
       const kofPath = getKofExecutable();
-      const process = spawn(kofPath, ['--version']);
+      const process = spawn(kofPath, ['--version'], { shell: true });
 
       let stdout = '';
       let stderr = '';
@@ -45,7 +45,7 @@ describe('Kof LSP Integration Tests', () => {
   describe('LSP Server Startup', () => {
     it('should start LSP server without crashing', (done) => {
       const kofPath = getKofExecutable();
-      lspProcess = spawn(kofPath, ['lsp']);
+      lspProcess = spawn(kofPath, ['lsp'], { shell: true });
 
       let started = false;
 
@@ -75,7 +75,7 @@ describe('Kof LSP Integration Tests', () => {
   describe('LSP Server Communication', () => {
     it('should respond to initialize request', (done) => {
       const kofPath = getKofExecutable();
-      lspProcess = spawn(kofPath, ['lsp']);
+      lspProcess = spawn(kofPath, ['lsp'], { shell: true });
 
       let responseReceived = false;
 
@@ -129,7 +129,9 @@ describe('Kof LSP Integration Tests', () => {
 
         try {
           if (lspProcess.stdin) {
-            lspProcess.stdin.write(JSON.stringify(initializeRequest) + '\n');
+            const json = JSON.stringify(initializeRequest);
+            const frame = `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}`;
+            lspProcess.stdin?.write(frame);
           }
         } catch (e) {
           done(e);
@@ -149,7 +151,7 @@ describe('Kof LSP Integration Tests', () => {
   describe('LSP Server Capabilities', () => {
     it('should handle shutdown request', (done) => {
       const kofPath = getKofExecutable();
-      lspProcess = spawn(kofPath, ['lsp']);
+      lspProcess = spawn(kofPath, ['lsp'], { shell: true });
 
       let responseReceived = false;
 
@@ -173,7 +175,9 @@ describe('Kof LSP Integration Tests', () => {
 
         try {
           if (lspProcess.stdin) {
-            lspProcess.stdin.write(JSON.stringify(shutdownRequest) + '\n');
+            const json = JSON.stringify(shutdownRequest);
+            const frame = `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}`;
+            lspProcess.stdin.write(frame);
 
             // Send exit request after shutdown
             setTimeout(() => {
@@ -182,7 +186,9 @@ describe('Kof LSP Integration Tests', () => {
                 method: 'exit',
               };
               if (lspProcess.stdin) {
-                lspProcess.stdin.write(JSON.stringify(exitRequest) + '\n');
+                const json = JSON.stringify(exitRequest);
+                const frame = `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}`;
+                lspProcess.stdin.write(frame);
               }
             }, 500);
           }

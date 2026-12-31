@@ -2,7 +2,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "out/test",
-    "rootDir": "."
+    "rootDir": ".",
+    "types": ["node", "jest"],
+    "isolatedModules": true
   },
   "include": ["test/**/*", "src/**/*"],
   "exclude": ["node_modules", "out"]

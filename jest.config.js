@@ -10,12 +10,13 @@ module.exports = {
   moduleNameMapper: {
     '^vscode$': '<rootDir>/test/mocks/vscode.ts',
   },
-  timeout: 30000, // 30 seconds timeout for LSP tests
-  globals: {
-    'ts-jest': {
-      tsconfig: {
+  testTimeout: 30000,
+  transform: {
+    '^.+\\.tsx?$': [
+      'ts-jest',
+      {
         tsconfig: '<rootDir>/tsconfig.test.json',
       },
-    },
+    ],
   },
 };
