@@ -4,3 +4,5 @@ out/
 *.js.map
 *.d.ts
 dist/
+coverage/
+jest.config.js.backup

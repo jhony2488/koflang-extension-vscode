@@ -1,7 +1,41 @@
 import * as vscode from 'vscode';
 import { createClient } from './client';
+import { getKofExecutable } from './util';
 
 let client: any;
+
+/**
+ * Get the active file path or empty string
+ */
+function activeFile(): string {
+    const ed = vscode.window.activeTextEditor;
+    return ed ? ed.document.uri.fsPath : '';
+}
+
+/**
+ * Get the kof executable path from configuration
+ */
+function kofBin(): string {
+    const config = vscode.workspace.getConfiguration('kof');
+    return config.get<string>('lsp.path', '') || getKofExecutable();
+}
+
+/**
+ * Get the target backend from configuration
+ */
+function kofTarget(): string {
+    const config = vscode.workspace.getConfiguration('kof');
+    return config.get<string>('target', 'jvm') || 'jvm';
+}
+
+/**
+ * Run a kof command in an integrated terminal
+ */
+function runKof(args: string[]): void {
+    const term = vscode.window.createTerminal({ name: 'Kof' });
+    term.show();
+    term.sendText([kofBin(), ...args].join(' '), true);
+}
 
 /**
  * This method is called when your extension is activated
@@ -26,6 +60,30 @@ export function activate(context: vscode.ExtensionContext) {
                 'You can configure the path in settings under kof.lsp.path'
             );
         });
+
+        // Register CLI commands
+        const commands = {
+            'kof.build': () => runKof(['build', '.', '--target', kofTarget()]),
+            'kof.run': () => runKof(['run', activeFile() || '.', '--target', kofTarget()]),
+            'kof.test': () => runKof(['test', '.', '--target', kofTarget()]),
+            'kof.check': () => runKof(['check', activeFile() || '.']),
+            'kof.fmt': () => runKof(['fmt', activeFile() || '.']),
+            'kof.serve': () => runKof(['serve', activeFile() || '.']),
+            'kof.selectTarget': async () => {
+                const backend = await vscode.window.showQuickPick(
+                    ['jvm', 'native', 'js', 'android'],
+                    { placeHolder: 'Kof backend' }
+                );
+                if (!backend) return;
+                const cfg = vscode.workspace.getConfiguration('kof');
+                await cfg.update('target', backend, vscode.ConfigurationTarget.Workspace);
+                vscode.window.showInformationMessage('Kof target: ' + backend);
+            },
+        };
+
+        for (const [id, fn] of Object.entries(commands)) {
+            context.subscriptions.push(vscode.commands.registerCommand(id, fn));
+        }
 
         // Add client to subscriptions for cleanup
         context.subscriptions.push({

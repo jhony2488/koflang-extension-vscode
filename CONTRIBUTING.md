@@ -120,6 +120,32 @@ Do not mark a feature as complete just because its options were added to `packag
 npm run compile
 ```
 
+### Running Tests
+
+The project includes integration tests that verify the Kof LSP server is working correctly. These tests execute the actual `kof` binary without mocks.
+
+**Prerequisites:**
+- Kof must be installed and available in your system PATH
+- On CI/CD, ensure Kof is installed before running tests
+
+**Run all tests:**
+```bash
+npm test
+```
+
+**Run tests in watch mode:**
+```bash
+npm run test:watch
+```
+
+**Test coverage:**
+- Tests verify the Kof executable can be found
+- Tests verify the LSP server starts without crashing
+- Tests verify the LSP server responds to standard LSP requests (initialize, shutdown)
+- Tests use real execution of the `kof lsp` command
+
+**Note:** Tests will fail if Kof is not installed. This is intentional - we want to verify the extension works with the actual Kof LSP server.
+
 ### Packaging
 
 ```bash

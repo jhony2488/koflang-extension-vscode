@@ -195,5 +195,22 @@
       "val ${1:name} = ${0:value}"
     ],
     "description": "Immutable value declaration template"
+  },
+  "Switch expression": {
+    "prefix": "sw",
+    "body": [
+      "var ${1:desc} = switch (${2:obj}) {",
+      "\tcase ${3:x} -> ${4:y}",
+      "\tdefault -> ${5:z}",
+      "}"
+    ],
+    "description": "Switch expression template"
+  },
+  "If expression": {
+    "prefix": "ifexpr",
+    "body": [
+      "var ${1:x} = if (${2:cond}) ${3:a} else ${4:b}"
+    ],
+    "description": "If expression template"
   }
 }

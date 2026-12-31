@@ -57,9 +57,45 @@
           "type": "string",
           "default": "",
           "description": "Path to the kof executable. Leave empty to use the kof from PATH."
+        },
+        "kof.target": {
+          "type": "string",
+          "default": "jvm",
+          "enum": ["jvm", "native", "js", "android"],
+          "description": "Target backend for build/run/test commands."
         }
       }
-    }
+    },
+    "commands": [
+      {
+        "command": "kof.build",
+        "title": "Kof: Build"
+      },
+      {
+        "command": "kof.run",
+        "title": "Kof: Run"
+      },
+      {
+        "command": "kof.test",
+        "title": "Kof: Test"
+      },
+      {
+        "command": "kof.check",
+        "title": "Kof: Check"
+      },
+      {
+        "command": "kof.fmt",
+        "title": "Kof: Format"
+      },
+      {
+        "command": "kof.serve",
+        "title": "Kof: Serve"
+      },
+      {
+        "command": "kof.selectTarget",
+        "title": "Kof: Select Target"
+      }
+    ]
   },
   "main": "./out/extension.js",
   "activationEvents": [
@@ -69,7 +105,7 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
+    "pretest": "npm run lint",
     "lint": "eslint src --ext ts",
     "test": "jest",
     "test:watch": "jest --watch"
@@ -87,7 +123,7 @@
     "@vscode/vsce": "^4.1.1",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.5",
-    "typescript": "^7.1.2"
+    "typescript": "^5.6.3"
   },
   "dependencies": {
     "vscode-languageclient": "^12.0.0",
