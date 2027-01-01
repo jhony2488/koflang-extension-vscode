@@ -44,7 +44,7 @@ main() {
 
     // If-else
     if (user.age >= 18) {
-        println("Adult")
+        println("adult")
     } else {
         println("Minor")
     }
@@ -56,13 +56,7 @@ main() {
     } catch (Exception e) {
         println("Error: " + e)
     }
-
     // Lambda
     var numbers2 = listOf(1, 2, 3)
     numbers2.map((n) -> n * 2)
-
-    // Spawn task
-    spawn task() {
-        println("Async task")
-    }
 }
