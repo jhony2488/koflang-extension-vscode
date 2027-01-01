@@ -2,7 +2,7 @@
   "name": "kof-language-support",
   "displayName": "Kof Language",
   "description": "Syntax highlighting, snippets, and full Language Server Protocol (LSP) integration for Kof (.kf)",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publisher": "jhony2488",
   "license": "GPL-3.0-only",
   "icon": "images/icon.png",
